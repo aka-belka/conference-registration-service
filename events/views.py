@@ -42,7 +42,7 @@ def events(request):
     )
 
 
-def event_detail(request, event_id):
+def event_detail(request, slug):
     event = get_object_or_404(
         Event.objects.annotate(
             registered_count=Count(
@@ -54,7 +54,7 @@ def event_detail(request, event_id):
         ).annotate(
             free_seats=F('max_seats') - F('registered_count')
         ),
-        pk=event_id,
+        slug=slug,
     )
 
     tickets_list = (

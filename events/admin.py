@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from django.db.models import Count, Q
 
@@ -17,6 +18,7 @@ class EventAdmin(admin.ModelAdmin):
         'title',
         'date',
         'max_seats',
+        'capacity_type',
         'registered_count',
     )
 
@@ -27,6 +29,8 @@ class EventAdmin(admin.ModelAdmin):
     list_per_page = 20
 
     inlines = [TicketInline]
+
+    view_on_site = True
 
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
